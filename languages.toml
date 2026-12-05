@@ -1,7 +1,14 @@
 # Language support configuration.
 # See the languages documentation: https://docs.helix-editor.com/master/languages.html
 
-use-grammars = { except = [ "wren", "gemini" ] }
+[use-grammars]
+except = [
+  "wren",
+  "gemini",
+  # Disable perl grammar because it was causing conflicts.
+  # See https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/he/helix/package.nix#L76-L85
+  "perl",
+]
 
 [language-server]
 
