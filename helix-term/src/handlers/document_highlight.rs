@@ -13,7 +13,7 @@ use helix_view::{
 use crate::job;
 
 fn request_document_highlights(editor: &mut Editor, doc_id: DocumentId, view_id: ViewId) {
-    if !editor.config().lsp.auto_document_highlight {
+    if !editor.config().lsp.auto_document_highlight || !editor.tree.contains(view_id) {
         return;
     }
 
@@ -81,7 +81,7 @@ fn document_highlight_ranges(
         })
         .collect();
 
-    ranges.sort_by(|a, b| (a.start, a.end).cmp(&(b.start, b.end)));
+    ranges.sort_by_key(|a| (a.start, a.end));
 
     let mut merged: Vec<std::ops::Range<usize>> = Vec::with_capacity(ranges.len());
     for range in ranges {
