@@ -692,7 +692,7 @@ impl EditorView {
                         (
                             doc.id(),
                             doc.path().map(|p| {
-                                let mut p = p.clone();
+                                let mut p = p.to_owned();
                                 let f = PathBuf::from(p.file_name().unwrap_or_default());
                                 p.pop();
                                 (f, p)
